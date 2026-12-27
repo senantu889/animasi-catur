@@ -44,4 +44,25 @@
   }
 
   setTimeout(() => gerak("e2", "e4"), 1000);
+  const teks = document.createElement("p");
+  teks.style.cssText = "color:#fff;font:bold 6vmin sans-serif;text-align:center";
+  teks.textContent = "Menteri gratis? 🤔";
+  document.body.appendChild(teks);
+
+  const langkah = [
+    ["e2","e4"], ["e7","e5"], ["g1","f3"], ["d7","d6"],
+    ["f1","c4"], ["c8","g4"], ["b1","c3"], ["g7","g6"],
+    ["f3","e5", "Silakan, menteriku gratis... 😇"],
+    ["g4","d1", "Hore! Dapat menteri! 🎉"],
+    ["c4","f7", "Eh... kok skak? 😅"],
+    ["e8","e7", "Kabur dulu! 🏃"],
+    ["c3","d5", "SKAKMAT! Jangan serakah 👑"]
+  ];
+
+  langkah.forEach(([dari, ke, ucapan], i) => {
+    setTimeout(() => {
+      gerak(dari, ke);
+      if (ucapan) teks.textContent = ucapan;
+    }, 3000 + i * 1800);
+  });
 </script>
