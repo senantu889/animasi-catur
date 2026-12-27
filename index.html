@@ -29,4 +29,19 @@
     }
     document.getElementById("papan").appendChild(kotak);
   }
+  function nomor(petak) {
+    return (8 - petak[1]) * 8 + "abcdefgh".indexOf(petak[0]);
+  }
+
+  function gerak(dari, ke) {
+    const kotak = document.getElementById("papan").children;
+    const asal = kotak[nomor(dari)], tujuan = kotak[nomor(ke)];
+    tujuan.textContent = asal.textContent;
+    tujuan.classList.remove("putih", "hitam");
+    tujuan.classList.add(asal.classList.contains("putih") ? "putih" : "hitam");
+    asal.textContent = "";
+    asal.classList.remove("putih", "hitam");
+  }
+
+  setTimeout(() => gerak("e2", "e4"), 1000);
 </script>
