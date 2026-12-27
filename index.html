@@ -6,14 +6,27 @@
   body { margin: 0; background: #222; }
   #papan { display: grid; grid-template-columns: repeat(8, 1fr);
     width: 96vmin; margin: 2vmin auto; }
-  #papan div { aspect-ratio: 1; background: #f0d9b5; }
+  #papan div { aspect-ratio: 1; background: #f0d9b5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9vmin; line-height: 1; min-width: 0; overflow: hidden; }
   #papan div.gelap { background: #b58863; }
+  #papan div.putih { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+  #papan div.hitam { color: #000; }
 </style>
 <div id="papan"></div>
 <script>
+  const awal = ["rnbqkbnr", "pppppppp", "", "", "", "", "PPPPPPPP", "RNBQKBNR"];
+  const gambar = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+
   for (let i = 0; i < 64; i++) {
     const kotak = document.createElement("div");
-    if ((Math.floor(i / 8) + i % 8) % 2 === 1) kotak.className = "gelap";
+    const baris = Math.floor(i / 8), kolom = i % 8;
+    if ((baris + kolom) % 2 === 1) kotak.classList.add("gelap");
+    const huruf = awal[baris][kolom];
+    if (huruf) {
+      kotak.textContent = gambar[huruf.toLowerCase()] + "\uFE0E";
+      kotak.classList.add(huruf === huruf.toUpperCase() ? "putih" : "hitam");
+    }
     document.getElementById("papan").appendChild(kotak);
   }
 </script>
