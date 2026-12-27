@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animasi Catur</title>
+<style>
+  body { margin: 0; background: #222; }
+  #papan { display: grid; grid-template-columns: repeat(8, 1fr);
+    width: 96vmin; margin: 2vmin auto; }
+  #papan div { aspect-ratio: 1; background: #f0d9b5; }
+  #papan div.gelap { background: #b58863; }
+</style>
+<div id="papan"></div>
+<script>
+  for (let i = 0; i < 64; i++) {
+    const kotak = document.createElement("div");
+    if ((Math.floor(i / 8) + i % 8) % 2 === 1) kotak.className = "gelap";
+    document.getElementById("papan").appendChild(kotak);
+  }
+</script>
