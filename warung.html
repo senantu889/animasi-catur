@@ -1,60 +1,94 @@
-
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kopi, Catur dan Kehidupan</title>
 <body style="margin:0;background:#222">
 <svg viewBox="0 0 360 560" style="display:block;width:100%;height:100vh">
-  <defs>
-    <pattern id="bambu" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect width="24" height="24" fill="#d7a85b"/>
-      <path d="M0 0h12v12H0zM12 12h12v12H12z" fill="#b98538"/>
-    </pattern>
-  </defs>
+<defs>
+  <pattern id="bambu" width="20" height="20" patternUnits="userSpaceOnUse">
+    <rect width="20" height="20" fill="#e0b466"/>
+    <path d="M0 0h10v10H0zM10 10h10v10H10z" fill="#c4913f"/>
+  </pattern>
+  <g id="meja" stroke="#2b1b12" stroke-width="2">
+    <path d="M-72 18h24v8h-24zM48 18h24v8H48z" fill="#8d5a3b"/>
+    <path d="M-63 26v24M63 26v24M-35 10v42M35 10v42" stroke-width="6"/>
+    <rect x="-48" width="96" height="11" rx="4" fill="#a0673f"/>
+    <rect x="24" y="-26" width="20" height="26" rx="5" fill="#e0f7fa"/>
+    <rect x="26" y="-32" width="16" height="6" fill="#e53935"/>
+    <circle cx="31" cy="-8" r="6" fill="#ffcc80"/>
+    <circle cx="37" cy="-16" r="6" fill="#ffe0b2"/>
+  </g>
+</defs>
 
-  <!-- langit dan tanah -->
-  <rect width="360" height="560" fill="#bfe3f5"/>
-  <rect y="370" width="360" height="190" fill="#b08968"/>
+<rect width="360" height="560" fill="#aee0f7"/>
+<path d="M30 70q10-20 30-8q20-15 32 5q18 0 14 12H32q-14-3-2-9z" fill="#fff"/>
+<rect y="370" width="360" height="190" fill="#c49a75"/>
+<text x="180" y="42" font-size="21" font-weight="bold" fill="#4e342e"
+  text-anchor="middle">Kopi, Catur dan Kehidupan</text>
 
-  <text x="180" y="45" font-size="21" font-weight="bold" fill="#4e342e"
-        text-anchor="middle">Kopi, Catur dan Kehidupan</text>
+<g stroke="#2b1b12" stroke-width="3" stroke-linejoin="round">
+  <path d="M5 112L30 75H330L355 112z" fill="#c0503a"/>
+  <rect x="15" y="112" width="180" height="258" fill="url(#bambu)"/>
+  <rect x="195" y="112" width="150" height="258" fill="#f3d9a8"/>
+  <rect x="30" y="135" width="150" height="72" rx="10" fill="#5d4037"/>
+  <rect x="207" y="165" width="62" height="78" fill="#81c7d4"/>
+  <path d="M238 165v78M207 204h62"/>
+  <rect x="280" y="165" width="56" height="205" fill="#3e2723"/>
+</g>
+<g font-weight="bold" fill="#fff" text-anchor="middle">
+  <text x="105" y="166" font-size="21">WARKOP</text>
+  <text x="105" y="194" font-size="18">PAK KAMTO</text>
+</g>
 
-  <!-- atap -->
-  <rect x="5" y="80" width="350" height="30" fill="#8d3b2a"/>
+<!-- Pak Kamto -->
+<g stroke="#2b1b12" stroke-width="2">
+  <animateTransform attributeName="transform" type="translate"
+    values="0 0;-6 0;0 0;5 0;0 0" dur="5s" repeatCount="indefinite"/>
+  <path d="M300 345v22M316 345v22" stroke="#c68642" stroke-width="7"/>
+  <path d="M295 295h26v52h-10l-3-32l-3 32h-10z" fill="#111"/>
+  <rect x="293" y="245" width="30" height="55" rx="8" fill="#fff"/>
+  <circle cx="308" cy="228" r="17" fill="#d99a66"/>
+  <path d="M291 218l5-18l29 7l-1 13z" fill="#111"/>
+  <path d="M302 228h1M314 228h1M301 237q7 4 14 0" fill="none"/>
+</g>
 
-  <!-- anyaman bambu -->
-  <rect x="15" y="110" width="180" height="260" fill="url(#bambu)"/>
-  <rect x="30" y="140" width="150" height="70" rx="6" fill="#4e342e"/>
-  <text x="105" y="170" font-size="20" font-weight="bold" fill="#fff"
-        text-anchor="middle">WARKOP</text>
-  <text x="105" y="196" font-size="18" font-weight="bold" fill="#fff"
-        text-anchor="middle">PAK KAMTO</text>
+<use href="#meja" transform="translate(285 405) scale(0.65)"/>
+<use href="#meja" transform="translate(285 492) scale(0.75)"/>
+<use href="#meja" transform="translate(175 515) scale(0.75)"/>
 
-  <!-- dinding kanan, jendela, pintu -->
-  <rect x="195" y="110" width="150" height="260" fill="#e8c999"/>
-  <rect x="205" y="165" width="65" height="85" fill="#3e2723"
-        stroke="#6d4c41" stroke-width="6"/>
-  <rect x="282" y="165" width="52" height="205" fill="#6d4c41"/>
-  <circle cx="293" cy="270" r="4" fill="#ffd54f"/>
-  <defs>
-    <g id="meja">
-      <path d="M-70 18h22v8h-22zM48 18h22v8H48z" fill="#5d4037"/>
-      <path d="M-65 26h5v24h-5zM60 26h5v24h-5zM-38 10h7v40h-7zM31 10h7v40h-7z" fill="#4e342e"/>
-      <rect x="-46" y="0" width="92" height="11" rx="3" fill="#6d4c41"/>
-      <!-- toples kerupuk -->
-      <rect x="22" y="-26" width="20" height="26" rx="4" fill="#e0f7fa" stroke="#607d8b"/>
-      <rect x="24" y="-31" width="16" height="5" fill="#c62828"/>
-      <circle cx="29" cy="-8" r="6" fill="#ffcc80"/>
-      <circle cx="35" cy="-16" r="6" fill="#ffe0b2"/>
-    </g>
-  </defs>
+<!-- Gepeng -->
+<g stroke="#2b1b12" stroke-width="2">
+  <path d="M34 450l-4 50M52 450l8 50" stroke="#3f6fa8" stroke-width="12"/>
+  <path d="M22 348q18-10 40 0l8 30l-12 4v78H24v-78l-12-4z" fill="#66bb6a"/>
+  <circle cx="42" cy="322" r="19" fill="#e0a975"/>
+  <path d="M23 318q0-28 25-20q18 4 13 20q-18-14-38 0z" fill="#222"/>
+  <path d="M36 322h2M50 322h2M36 332q8 6 15 0" fill="none"/>
+</g>
 
-  <use href="#meja" transform="translate(285 395) scale(0.7)"/>
-  <use href="#meja" transform="translate(290 485) scale(0.8)"/>
-  <use href="#meja" transform="translate(180 510) scale(0.8)"/>
-  <use href="#meja" transform="translate(95 430) scale(1.15)"/>
+<!-- Gendon -->
+<g stroke="#2b1b12" stroke-width="2">
+  <path d="M138 450v50M162 450v50" stroke="#37474f" stroke-width="16"/>
+  <ellipse cx="150" cy="412" rx="34" ry="52" fill="#5c6bc0"/>
+  <path d="M138 364l12 16l12-16" fill="#fff"/>
+  <circle cx="150" cy="342" r="23" fill="#f0bd8a"/>
+  <path d="M127 338q3-30 26-22q22 0 20 22q-20-18-46 0z" fill="#222"/>
+  <path d="M137 340h9M154 340h9M146 340h8M141 353q9 6 18 0" fill="none"/>
+</g>
 
-  <!-- papan dan bidak catur -->
-  <rect x="62" y="423" width="50" height="7" fill="#f0d9b5" stroke="#3e2723"/>
-  <text x="87" y="422" font-size="16" text-anchor="middle">♟︎♞︎♛︎</text>
+<use href="#meja" transform="translate(95 440) scale(1.15)"/>
+<rect x="68" y="432" width="52" height="8" fill="#f0d9b5" stroke="#2b1b12"/>
+<text x="94" y="431" font-size="16" text-anchor="middle">♟︎♞︎♛︎</text>
+<rect x="46" y="420" width="12" height="20" rx="2" fill="#6d4c41" stroke="#fff"/>
+
+<!-- tangan yang bergerak -->
+<g fill="none" stroke-width="9" stroke-linecap="round">
+  <path d="M55 378L66 418L78 428" stroke="#e0a975">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 -12;10 -6;0 0;0 0;0 0" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M128 385L124 420L112 428" stroke="#f0bd8a">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;0 0;0 0;0 -12;-10 -6;0 0" dur="4s" repeatCount="indefinite"/>
+  </path>
+</g>
 </svg>
